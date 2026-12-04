@@ -15,6 +15,7 @@ checks = "checks_cli.cli:main"
 
 [tool.setuptools]
 include-package-data = true
+packages = ["checks_cli"]
 
 [tool.setuptools.package-data]
-checks_cli = ["checks/*/*.py", "checks/*/test.yml"]
+checks_cli = ["checks/*/*.py", "checks/*/test.yml", "VERSION"]
