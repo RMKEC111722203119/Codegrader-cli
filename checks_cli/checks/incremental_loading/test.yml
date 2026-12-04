@@ -1,0 +1,29 @@
+test_id: T28
+test_name: Incremental Loading Coverage
+test_version: 1.0.0
+description: Checks source, bronze, silver and gold writes for explicit full-refresh patterns; optionally requires detectable incremental-loading signals in selected layers.
+entrypoint: T28_incremental_loading.py
+severity: Low
+confidence: Possible
+category: Data Pipeline Quality
+platforms:
+- databricks
+- fabric
+- snowflake
+supported_extensions:
+- .sql
+- .py
+- .ipynb
+- .scala
+- .r
+timeout_seconds: 300
+enabled_by_default: true
+parameters:
+  exclude_folders: []
+  exclude_files: []
+  layer_tokens:
+    source: [source, landing, ingest, ingestion, inbound, extract]
+    bronze: [bronze, brz, raw]
+    silver: [silver, slv, clean, cleansed, standardized, standardised, conformed, prep, enriched, staging, stg]
+    gold: [gold, gld, fct, mart, marts, reporting, semantic, presentation, fact, dim, kpi, agg, aggregate, dashboard]
+  incremental_required_layers: []
