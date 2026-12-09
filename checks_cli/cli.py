@@ -9,7 +9,7 @@ from . import orchestrator
 
 def main() -> int:
     parser = argparse.ArgumentParser(prog="checks", description="Run the bundled code checks")
-    parser.add_argument("--version", action="version", version="checks 1.0.0")
+    parser.add_argument("--version", action="version", version="checks 1.1.0")
     commands = parser.add_subparsers(dest="command")
     commands.add_parser("list", help="list available checks")
     scan = commands.add_parser("scan", help="scan a project folder")
