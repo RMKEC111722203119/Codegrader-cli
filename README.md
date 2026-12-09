@@ -53,7 +53,7 @@ data-code-guard fix   <project> --apply                                  # write
 - **Check T29 (Code Formatting Standard)** reports the same formatting findings inside `checks scan`, one per cell that would be reformatted. It only reports.
 - **`fix` asks first.** Without `--apply` it previews and writes a diff per cell; in an interactive terminal it then asks `[y/N]`. Each change is verified (same syntax tree for Python; whitespace and keyword case only for SQL) and anything else is held back. Git is the backup; outside a Git repository `--backup-dir` is required.
 - **`run-checks` skill** now runs `checks` and `data-code-guard` together and asks before applying any fix.
-- The formatter code is in `data_code_guard/`; its tests are in `tests/` (`python -m unittest discover -s tests`).
+- The formatter code is in `data_code_guard/`.
 
 ## Results
 
