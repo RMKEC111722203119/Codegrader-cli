@@ -30,7 +30,7 @@ This is a one-time setup workflow. Clone or update the Checks package from the u
    - Windows: `%USERPROFILE%\.claude\skills\run-checks\SKILL.md`
    - macOS/Linux: `~/.claude/skills/run-checks/SKILL.md`
    Create the parent directory if needed. Replace only this skill file when refreshing setup.
-6. Verify with `checks --version`. If this shell cannot yet find the command after `pipx ensurepath`, tell the user to open a new terminal and restart Claude Code so PATH changes and the new personal skill are loaded.
+6. Verify with `checks --version` and `data-code-guard --help` (both commands are installed by the same package). If this shell cannot yet find the command after `pipx ensurepath`, tell the user to open a new terminal and restart Claude Code so PATH changes and the new personal skill are loaded.
 
 ## Finish
 
