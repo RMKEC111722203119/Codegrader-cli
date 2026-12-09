@@ -1,0 +1,22 @@
+test_id: T29
+test_name: Code Formatting Standard
+test_version: 1.0.0
+description: Checks Fabric notebooks stored in Git (notebook-content.py) against the Data Code Guard formatting standard - Black for Python and PySpark, SQLFluff for Spark SQL, T-SQL and SQL inside Python. One finding per cell that would be reformatted. Reports only; apply fixes with `data-code-guard fix`, which previews first and changes nothing until confirmed.
+entrypoint: T29_code_formatting.py
+severity: Low
+confidence: Certain
+category: Code Formatting
+platforms:
+- fabric
+supported_extensions:
+- .py
+timeout_seconds: 900
+enabled_by_default: true
+parameters:
+  line_length: 100
+  use_isort: true
+  max_cell_lines: 150
+  max_workers: 4
+  # Validator rules to also report as findings (SEC001 duplicates T01, SQL001 overlaps T12, GEN001 overlaps T08),
+  # so none are reported by default. Add "SEC001", "SQL001" or "GEN001" here to include them.
+  report_flags: []
