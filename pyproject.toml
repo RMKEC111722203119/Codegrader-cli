@@ -4,18 +4,26 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "checks-cli"
-version = "1.0.0"
-description = "Run manifest-driven code checks from any terminal"
+version = "1.1.0"
+description = "Run manifest-driven code checks from any terminal, with the Data Code Guard formatting standard"
 readme = "README.md"
 requires-python = ">=3.11"
-dependencies = ["PyYAML>=6.0,<7"]
+dependencies = [
+    "PyYAML>=6.0,<7",
+    "black>=24.0.0,<26.0.0",
+    "isort>=5.13.0,<7.0.0",
+    "sqlfluff>=3.0.0,<4.0.0",
+    "pandas>=2.0.0,<3.0.0",
+]
 
 [project.scripts]
 checks = "checks_cli.cli:main"
+data-code-guard = "data_code_guard.cli:main"
 
 [tool.setuptools]
 include-package-data = true
-packages = ["checks_cli"]
+packages = ["checks_cli", "data_code_guard"]
 
 [tool.setuptools.package-data]
 checks_cli = ["checks/*/*.py", "checks/*/test.yml", "VERSION"]
+data_code_guard = ["config/*.cfg"]

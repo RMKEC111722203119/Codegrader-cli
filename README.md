@@ -38,6 +38,23 @@ Ask Claude: “Run all checks, group findings by file, fix actionable issues, an
 
 To update later, provide the same setup skill again or invoke `/setup-checks <GitHub repository URL>`. It pulls the latest source and refreshes the installed CLI and skill.
 
+## Data Code Guard (formatting standard)
+
+The same package also installs `data-code-guard`, the Fabric notebook formatting standard (Black for Python and
+PySpark, SQLFluff for Spark SQL, T-SQL and SQL inside Python). It works on notebooks stored in Git
+(`notebook-content.py`).
+
+```bash
+data-code-guard check <project> --report-dir ../data-code-guard-report   # report only
+data-code-guard fix   <project> --report-dir ../data-code-guard-report   # preview, changes nothing
+data-code-guard fix   <project> --apply                                  # write the changes once confirmed
+```
+
+- **Check T29 (Code Formatting Standard)** reports the same formatting findings inside `checks scan`, one per cell that would be reformatted. It only reports.
+- **`fix` asks first.** Without `--apply` it previews and writes a diff per cell; in an interactive terminal it then asks `[y/N]`. Each change is verified (same syntax tree for Python; whitespace and keyword case only for SQL) and anything else is held back. Git is the backup; outside a Git repository `--backup-dir` is required.
+- **`run-checks` skill** now runs `checks` and `data-code-guard` together and asks before applying any fix.
+- The formatter code is in `data_code_guard/`; its tests are in `tests/` (`python -m unittest discover -s tests`).
+
 ## Results
 
 Exit codes: `0` means no findings, `1` means findings were reported, and `2` means a check or configuration error occurred. The scanner itself does not edit project files; Claude edits only when requested.
